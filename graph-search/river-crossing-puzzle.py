@@ -21,7 +21,10 @@ class State:
     def next_states(self) -> list:
         result = []
 
-        if 'boat' in self.destination:
+        # On the way back, move people from the far bank, then flip each result
+        # so that `source` always means the starting bank.
+        returning = 'boat' in self.destination
+        if returning:
             source, destination = self.destination, self.source
         else:
             source, destination = self.source, self.destination
@@ -38,6 +41,8 @@ class State:
                     if second_person != 'boat' and first_person != second_person:
                         result.append(self.move_entity(source, destination, ['boat', first_person, second_person]))
 
+        if returning:
+            result = [State(state.destination, state.source) for state in result]
         return result
     
     def __check_side(self, side):

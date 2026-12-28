@@ -12,7 +12,7 @@ This is a repository for studying AI in games. It investigates classical search 
 | [`chess/`](chess) | Stockfish and Leela Chess Zero (lc0) integration: build scripts for both engines, a UCI client for lc0, engine-vs-engine matches (`stockfish_vs_leela.py`), and move-by-move analysis of famous games (`game-analysis.py`). See [chess/README.md](chess/README.md). |
 | [`arcade/`](arcade) | Atari gameplay via the Arcade Learning Environment and Gymnasium (`main.py`, `ale_gym.py`), plus Stable-Baselines3 training/evaluation scripts for Breakout (PPO), Pong (DQN), and LunarLander (PPO) under `arcade/baselines/`. |
 | [`graph-search/`](graph-search) | Classical graph search: BFS solution to the jealous-husbands river-crossing puzzle. |
-| `cleanrl/` | [CleanRL](https://github.com/vwxyzjn/cleanrl) as a git submodule, driven by `run-clean-rl.sh` (e.g. DQN on Breakout). |
+| `cleanrl/` | [CleanRL](https://github.com/vwxyzjn/cleanrl), cloned and driven by `run-clean-rl.sh` (e.g. DQN on Breakout). |
 
 ## How to Run
 ```bash
@@ -20,7 +20,7 @@ This is a repository for studying AI in games. It investigates classical search 
 python arcade/ale_gym.py                   # random policy on Breakout with rendering
 cd arcade/baselines && python breakout_train.py   # train PPO on Breakout
 ```
-For the chess engines, follow [chess/README.md](chess/README.md). For CleanRL, initialize the submodule first: `git submodule update --init`.
+For the chess engines, follow [chess/README.md](chess/README.md). For CleanRL, run `bash run-clean-rl.sh`, which clones it on the first run. LunarLander also needs `brew install swig`, then `pip install "gymnasium[box2d]==0.29.1"`.
 
 ## Why?
 - AI benchmarking

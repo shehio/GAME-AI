@@ -1,9 +1,11 @@
-brew install poetry
-poetry install
+#!/bin/bash
+set -e
+cd "$(dirname "$0")"
 
-pip3.10 install tensorboard
-tensorboard --logdir runs &
+command -v poetry > /dev/null || brew install poetry
+[ -d cleanrl/.git ] || git clone https://github.com/vwxyzjn/cleanrl.git
 
-poetry shell
+cd cleanrl
 poetry install -E atari
-python cleanrl/dqn_atari.py --env-id BreakoutNoFrameskip-v4
+poetry run tensorboard --logdir runs &
+poetry run python cleanrl/dqn_atari.py --env-id BreakoutNoFrameskip-v4
