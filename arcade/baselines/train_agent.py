@@ -4,7 +4,7 @@
 # hand, by "wandb sweep" agents (see sweeps/), or by Modal (see modal_app.py).
 #
 #   python train_agent.py --algo PPO --env Breakout-v4 --timesteps 100000 --epochs 5
-#   python train_agent.py --algo DQN --env Pong-v4 --buffer-size 100000 --no-wandb
+#   python train_agent.py --algo DQN --env PongNoFrameskip-v4 --buffer-size 100000 --no-wandb
 
 import argparse
 import os
@@ -67,7 +67,7 @@ def main(argv=None):
     create_directory_if_not_exists(model_directory)
     create_directory_if_not_exists(args.log_dir)
 
-    env = create_atari_environment(args.env, render=False)
+    env = create_atari_environment(args.env, render=False, frame_stack=4)
     model = build_model(args, env)
     model = train(model, args.timesteps, args.epochs, args.env, model_directory, tags=args.tag)
     model.save(f"{model_directory}/final_{args.algo.lower()}_{args.env.replace('/', '_')}")

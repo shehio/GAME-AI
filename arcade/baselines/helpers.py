@@ -2,7 +2,7 @@
 
 import gymnasium as gym
 from stable_baselines3 import PPO
-from stable_baselines3.common.vec_env import DummyVecEnv
+from stable_baselines3.common.vec_env import DummyVecEnv, VecFrameStack
 from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.atari_wrappers import AtariWrapper
 import os
@@ -52,7 +52,7 @@ def build_wandb_config(model, env_name, timesteps, epochs):
             config['algo_params'][key] = value
     return config
 
-def create_atari_environment(name: str, render: bool, render_fps = 60):
+def create_atari_environment(name: str, render: bool, render_fps = 60, frame_stack = 1):
     render_mode = 'human' if render else None
     env = gym.make(name, render_mode=render_mode)
     env = AtariWrapper(env)
@@ -60,6 +60,8 @@ def create_atari_environment(name: str, render: bool, render_fps = 60):
         env.metadata['render_fps'] = render_fps
     env = Monitor(env)
     env = DummyVecEnv([lambda: env])
+    if frame_stack > 1:
+        env = VecFrameStack(env, frame_stack)
     return env
 
 def create_environment(name: str, render: bool, render_fps = 60):

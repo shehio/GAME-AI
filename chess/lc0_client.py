@@ -45,7 +45,7 @@ class Lc0Client:
             [self.lc0_path, f'--weights={self.weights_path}'],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,  # nothing reads it, and a full pipe would block lc0
             universal_newlines=True,
             bufsize=1
         )
@@ -83,7 +83,10 @@ class Lc0Client:
     def __read_response(self):
         response = []
         while True:
-            line = self.process.stdout.readline().strip()
+            line = self.process.stdout.readline()
+            if not line:  # end of output: lc0 has exited
+                raise RuntimeError(f'lc0 exited with code {self.process.wait()} before answering')
+            line = line.strip()
             if line == 'readyok' or line.startswith('bestmove'):
                 response.append(line)
                 break

@@ -11,7 +11,7 @@ parameters:
   algo:
     value: DQN
   env:
-    value: Pong-v4
+    value: PongNoFrameskip-v4  # AtariWrapper already skips 4 frames
   timesteps:
     value: 100000
   epochs:
