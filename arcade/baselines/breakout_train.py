@@ -3,7 +3,7 @@ from stable_baselines3 import PPO
 
 env_name = 'Breakout-v4'
 log_directory = 'logs'
-model_directory = 'models/PPO'
+model_directory = f'models/PPO/{env_name}'
 
 env = create_atari_environment(env_name, render=False)
 create_directory_if_not_exists(model_directory)

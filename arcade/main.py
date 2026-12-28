@@ -1,8 +1,9 @@
-from ale_py import ALEInterface, roms
+from ale_py import ALEInterface
+from ale_py.roms import Breakout
 import matplotlib.pyplot as plt
 
 ale = ALEInterface()
-ale.loadROM(roms.get_rom_path("breakout"))
+ale.loadROM(Breakout)
 ale.reset_game()
 
 reward = ale.act(0)  # noop
