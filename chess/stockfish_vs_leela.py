@@ -1,4 +1,5 @@
 from collections import defaultdict
+import random
 import chess
 from stockfish import Stockfish
 from lc0_client import Lc0Client
@@ -42,7 +43,7 @@ def check_game_status(board):
 def play_move(agent, board, moves):
     agent.set_fen_position(board.fen())
     move = agent.get_best_move()
-    board.push_san(move)
+    board.push_uci(move)
     moves.append(move)
 
 def get_agent(turn, agent0, agent1):
@@ -51,15 +52,25 @@ def get_agent(turn, agent0, agent1):
     return agent1
 
 if __name__ == "__main__":
-    moves = []
     wins = defaultdict(int)
+    names = {stockfish: 'stockfish', lc0: 'lc0'}
 
-    agent0, agent1 = stockfish, lc0
+    # Both engines play almost the same moves every time, so each pair of games starts
+    # from its own random opening, and the engines swap colours for the second game.
+    random_opening_plies = 2
     games = 10
     verbose = False
 
     for i in range(games):
-        board = chess.Board()
+        if i % 2 == 0:
+            opening = chess.Board()
+            for _ in range(random_opening_plies):
+                opening.push(random.choice(list(opening.legal_moves)))
+            agent0, agent1 = stockfish, lc0
+        else:
+            agent0, agent1 = lc0, stockfish
+        board = opening.copy()
+        moves = [move.uci() for move in board.move_stack]
         turn = 0
 
         while True:
@@ -79,9 +90,9 @@ if __name__ == "__main__":
 
         if board.is_checkmate():
             if board.turn:
-                wins[agent1] += 1
+                wins[names[agent1]] += 1
             else:
-                wins[agent0] += 1
+                wins[names[agent0]] += 1
         else:
             wins['neither'] += 1
     

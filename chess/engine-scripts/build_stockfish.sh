@@ -1,12 +1,15 @@
 #!/bin/bash
 script_dir="$(cd "$(dirname "$0")" && pwd)"
-bash "$script_dir/common-scripts/clone_if_not_found.sh" "https://github.com/official-stockfish/Stockfish.git" "Stockfish"
-cd Stockfish/src
+cd "$script_dir/.."
 
-file="misc.cpp"
-old_string='constexpr std::string_view version = "dev";'
-new_string='constexpr std::string_view version = "16.1";'
-sed -i '' "s|$old_string|$new_string|g" "$file"
+tag="sf_16.1"
+if [ ! -d Stockfish/.git ]; then
+  git clone --depth 1 --branch "$tag" https://github.com/official-stockfish/Stockfish.git Stockfish || exit 1
+else
+  git -C Stockfish checkout -- src/misc.cpp  # an older version of this script edited it
+  git -C Stockfish fetch --depth 1 origin tag "$tag" && git -C Stockfish checkout "$tag" || exit 1
+fi
+cd Stockfish/src
 
 make clean
 make build ARCH=apple-silicon
