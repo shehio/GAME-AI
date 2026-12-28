@@ -20,7 +20,7 @@ This is a repository for studying AI in games. It investigates classical search 
 python arcade/ale_gym.py                   # random policy on Breakout with rendering
 cd arcade/baselines && python breakout_train.py   # train PPO on Breakout
 ```
-For the chess engines, follow [chess/README.md](chess/README.md). For CleanRL, run `bash run-clean-rl.sh`, which clones it on the first run. LunarLander also needs `pip install swig "gymnasium[box2d]==0.29.1"`.
+For the chess engines, follow [chess/README.md](chess/README.md). For CleanRL, run `bash run-clean-rl.sh`, which clones it on the first run. LunarLander also needs `brew install swig`, then `pip install "gymnasium[box2d]==0.29.1"`.
 
 ## Why?
 - AI benchmarking
